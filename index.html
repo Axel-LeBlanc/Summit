@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Cumbre Entintada – Ascenso infinito</title>
+<title>Summit</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <style>
 :root{--bg:#f4f1fa;--fg:#1d1633;--mut:#5c5478;--card:#e4def2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -35,28 +35,47 @@ canvas{width:100%;max-width:960px;aspect-ratio:320/184;border-radius:8px;display
   :root{padding:0}
   html,body{overscroll-behavior:none}
   body{padding:0;gap:0;height:100vh;height:100dvh;overflow:hidden;justify-content:flex-start;background:#000}
-  h1,.help{display:none}
+  .top,.help{display:none}
   canvas{border-radius:0;max-width:none;width:min(100vw,calc(100dvh*320/184))}
   .tc{display:block}
 }
 @media (pointer:coarse) and (orientation:landscape){body{justify-content:center}}
 @media (pointer:coarse) and (orientation:portrait){.rot{display:block;color:#fff6df;font:600 13px/1.3 Georgia,serif;text-align:center;padding:10px 16px}}
+.top{display:flex;align-items:center;gap:12px}
+.gear{border:0;border-radius:8px;background:var(--card);color:var(--fg);padding:6px 12px;font:600 14px system-ui,sans-serif;cursor:pointer}
+#bG{top:calc(6px + env(safe-area-inset-top,0px));right:calc(54px + env(safe-area-inset-right,0px));width:38px;height:38px}
+.tb,#joy{opacity:var(--to,1)}
+.tc.lh{transform:scaleX(-1)}
+.tc.lh>*{transform:scaleX(-1)}
+#set{position:fixed;left:0;right:0;top:0;bottom:0;background:rgba(10,5,0,.8);z-index:30;display:flex;align-items:center;justify-content:center;padding:12px}
+#set[hidden]{display:none}
+#pn{background:#f6ead0;color:#1a1008;border:3px solid #1a1008;border-radius:12px;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:14px 16px;font:15px/1.4 Georgia,serif;-webkit-overflow-scrolling:touch}
+#pn h2{margin:0 0 8px;font-size:22px}
+#pn .tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+#pn button{font:600 14px Georgia,serif;border:2px solid #1a1008;border-radius:8px;background:#fffaf0;color:#1a1008;padding:5px 10px;cursor:pointer;min-width:44px}
+#pn button.on{background:#ffd23f}
+#pn .row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dotted rgba(26,16,8,.3)}
+#pn .row>span:first-child{flex:1}
+#pn .sl{display:flex;gap:6px}
+#pn .note{font-size:13px;opacity:.75;margin:6px 0}
 </style>
 </head>
 <body>
-<h1>☕ Cumbre Entintada</h1>
+<div class="top"><h1>⛰ SUMMIT</h1><button class="gear" id="bS">⚙ Ajustes</button></div>
 <canvas id="c"></canvas>
 <div class="rot">↻ Gira el teléfono en horizontal para jugar más grande</div>
 <div class="tc" id="tc">
   <div id="joy"><div id="knob"></div></div>
   <button class="tb" id="bP">II</button>
+  <button class="tb" id="bG">⚙</button>
   <button class="tb" id="bJ" data-k="j">SALTO</button>
   <button class="tb" id="bX" data-k="x">DASH</button>
   <button class="tb" id="bA">ATQ</button>
   <button class="tb" id="bY" data-k="y">ARMA</button>
   <button class="tb" id="bB" data-k="b">PICADO</button>
 </div>
-<div class="help"><b>Mover:</b> ← → / A D &nbsp; <b>Saltar:</b> Z, C o Espacio (también en pared; con alas, también en el aire) &nbsp; <b>Dash:</b> X o Shift &nbsp; <b>Atacar:</b> V o F &nbsp; <b>Cambiar arma:</b> Q &nbsp; <b>Apuntar:</b> mantén E + flechas &nbsp; <b>Picado:</b> B en el aire (onda al aterrizar) &nbsp; <b>Pausa:</b> P / Esc / Start &nbsp; <b>Reiniciar:</b> R.<br><b>Jefes:</b> cada zona tiene el suyo con mecánicas propias (abeja que se lanza en picado, gorila con ondas de suelo, yeti rodante, gusano de arena por tres carriles, dragón con géiseres y rey tormenta con rayos).<br><b>Mando:</b> stick izquierdo = mover · stick derecho = apuntar · A salto · X dash · Y cambiar arma · B picado · RT atacar · LT (mantener) apuntar. Pulsa cualquier botón para que el navegador lo detecte; arriba verás [MANDO].<br><b>Pisar enemigos</b> te hace rebotar; mantén (o pulsa justo antes) el salto para rebotar más alto. <b>Objetos raros:</b> vida extra, escudo, alas (saltos extra) y armas: espada, arco, varita mágica (orbe teledirigido), bumerán y bombas. <b>Ruta alterna (opcional):</b> islas con borde dorado y objetos mejores, a las que solo llegas pisando o atravesando enemigos voladores con aro rojo; la ruta común nunca los exige. <b>Cada 100 de altura</b> hay un jefe y, al vencerlo, cambia la zona: pradera, jungla (barro), iceberg (hielo), desierto (arena que se rompe y reaparece), volcán y cielo (trampolines).</div>
+<div class="help"><b>Controles por defecto —</b> Mover: A/D o ←/→ · Saltar: Espacio o Z (con alas, también en el aire) · Dash: X o Shift · Atacar: V o F · Cambiar arma: Q · Apuntar: mantén E + direcciones · Picado: B en el aire · Pausa: P o Esc · Reiniciar: R. Todo se puede cambiar en <b>⚙ Ajustes</b> (teclado, mando y táctil).<br><b>Mando:</b> stick izquierdo mover (configurable), stick derecho apuntar, A saltar, X dash, Y cambiar arma, B picado, RT atacar, LT apuntar, Start pausa.<br><b>Progresión:</b> empiezas solo con el dash. Encuentra la espada antes del primer jefe; cada jefe desbloquea un arma mejor: bombas, bumerán, arco y varita. Pisar enemigos rebota (mantén o pulsa justo antes el salto para rebotar más alto). Las islas con borde dorado son una ruta alterna opcional con objetos mejores. Cada 100 de altura hay un jefe y cambia la zona.</div>
+<div id="set" hidden><div id="pn"></div></div>
 <script>
 const T=8,W=40,CW=320,CH=184,TAU=6.283,OL='#1a1008';
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');cv.width=640;cv.height=368;
@@ -79,6 +98,7 @@ const COL={n:['#8a5a32','#7fb23d','#a5d24f'],c:['#e8d3a2','#f6e9c4','#fff6dc'],i
 const tiles=new Map();let plats=[],prev,genRow,voidY,vstart,cy;
 const solid=(x,y)=>{const i=Math.floor(x/T),j=Math.floor(y/T);if(i<1||i>=W-1)return true;return tiles.has(j*64+i)};
 const hit=(x,y,w,h)=>{for(let j=Math.floor(y/T);j<=Math.floor((y+h-.01)/T);j++)for(let i=Math.floor(x/T);i<=Math.floor((x+w-.01)/T);i++)if(solid(i*T,j*T))return true;return false};
+const hitT=(x,y,w,h)=>{for(let j=Math.floor(y/T);j<=Math.floor((y+h-.01)/T);j++)for(let i=Math.floor(x/T);i<=Math.floor((x+w-.01)/T);i++)if(tiles.has(j*64+i))return true;return false};
 function moveX(o,d){o.x+=d;if(hit(o.x,o.y,o.w,o.h)){o.x=d>0?Math.floor((o.x+o.w-.01)/T)*T-o.w:(Math.floor(o.x/T)+1)*T;return true}return false}
 function moveY(o,d){o.y+=d;if(hit(o.x,o.y,o.w,o.h)){o.y=d>0?Math.floor((o.y+o.h-.01)/T)*T-o.h:(Math.floor(o.y/T)+1)*T;return true}return false}
 const surf=()=>tiles.get(Math.floor((P.y+P.h+1)/T)*64+Math.floor((P.x+3)/T));
@@ -92,7 +112,7 @@ function delPlat(p){p.dead=true;clrTiles(p)}
 function mkFly(cx,cyy,ax,gate){enemies.push({fly:1,gate,bi:bio(),rt:0,cx,cy:cyy,ax,t:ri(0,200),x:cx-4,y:cyy-3.5,w:8,h:7,dir:1,alive:true})}
 function pickType(d,bi){const w=BIO[bi].w.slice();if(bi===0){if(d<2)w[4]=0;if(d<1){w[2]=0;w[3]=0}}let r=Math.random()*w.reduce((a,b)=>a+b);for(let i=0;i<5;i++){if((r-=w[i])<0)return'ncimb'[i]}return'n'}
 function maybeItem(p,d){const sp=p.sp.length?2:1,r=Math.random()/sp;let t=null;
-  if(r<.04)t='coin';else if(d>=1&&r<.08){const ws=ORD.filter((w,i)=>d>=GD[i]);t=ws[ri(0,ws.length-1)]}else if(d>=2&&r<.11)t='shield';else if(d>=1&&r<.14)t='wing';
+  if(r<.04)t='coin';else if(r<.08){const un=unl().filter(w=>w!=='sword'||!WP.sword);t=un.length?(Math.random()<.5?un[un.length-1]:un[ri(0,un.length-1)]):'coin'}else if(d>=2&&r<.11)t='shield';else if(d>=1&&r<.14)t='wing';
   if(t)items.push({x:p.sp.length?(p.x+p.sp[0][0]+p.sp[0][1]/2)*T:(p.x+p.w/2)*T,y:p.row*T-(p.sp.length?13:10),t,ph:Math.random()*6})}
 const AP=[[[3,4,7],[30,4,7],[16,8,8]],[[3,4,6],[31,4,6],[13,8,5],[22,8,5]],[[3,4,6,'i'],[31,4,6,'i'],[16,8,8,'i']],[[2,4,5],[17,4,6],[33,4,5],[9,8,6],[25,8,6],[2,12,6],[17,12,6],[32,12,6]],[[4,4,6],[30,4,6],[17,8,6],[4,12,5],[31,12,5]],[[4,3,5,'b'],[31,3,5,'b'],[17,8,6],[5,12,5],[30,12,5]]],MI=[2,2,2,6,2,2];
 function makeArena(){
@@ -157,8 +177,8 @@ function placeBonus(){   // isla dorada con objetos mejores, accesible solo pisa
       if(!freeR(Math.min(fx,fe,bx)-1,Math.max(fx,fe,bx+w)+1,brow-3,m.row-1))continue;
       for(let k=0;k<n;k++)mkFly(cl(fx+sd*k*2,4,W-5)*T+4,m.row*T-32-k*32+3.5,4+Math.min(8,d),true);
       const bp=addPlat(bx,brow,w,1,'n');bp.bonus=true;
-      const ws=ORD.filter((q,j)=>d>=GD[j]);
-      items.push({x:(bx+w*.3)*T,y:brow*T-10,t:Math.random()<.6?'coin':'wing',ph:0},{x:(bx+w*.7)*T,y:brow*T-10,t:Math.random()<.25?'shield':ws[ri(0,ws.length-1)],ph:2});
+      const ws=unl().filter(q=>q!=='sword'||!WP.sword);
+      items.push({x:(bx+w*.3)*T,y:brow*T-10,t:Math.random()<.6?'coin':'wing',ph:0},{x:(bx+w*.7)*T,y:brow*T-10,t:Math.random()<.25||!ws.length?'shield':ws[ri(0,ws.length-1)],ph:2});
       break}}
 }
 function genStep(){
@@ -174,15 +194,52 @@ function genStep(){
   if(!pend&&type==='n'&&w>=5&&d>=1&&Math.random()<Math.min(.7,(.15+.04*d)*BIO[bi].sk)){const c=d>=4?2:1;p.sp.push([Math.random()<.5?0:w-c,c])}
   if(!p.sp.length&&type!=='c'&&type!=='b'&&w>=4&&Math.random()<Math.min(.6,.25+.04*d))enemies.push({x:(nx+Math.floor(w/2))*T,y:row*T-7,w:8,h:7,bi,dir:Math.random()<.5?1:-1,sp:.5+Math.min(.5,.05*d),alive:true});
   if(d>=1&&Math.random()<Math.min(.35,.1+.03*d))mkFly(cl((nx+w/2+ri(-6,6))*T,40,280),(row-4-ri(0,2))*T,14+ri(0,10),false);
-  maybeItem(p,d);prev=p;genRow=row;placeBonus();
+  maybeItem(p,d);if(!swordGiven&&nBoss===0&&21-row>=20){items.push({x:(nx+w/2)*T,y:row*T-10,t:'sword',ph:0});swordGiven=true}prev=p;genRow=row;placeBonus();
 }
 // ---- entrada ----
 const keys={l:0,r:0,u:0,d:0,j:0,x:0,a:0,y:0,b:0,e:0};
-const KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',Space:'j',KeyZ:'j',KeyC:'j',KeyK:'j',KeyX:'x',ShiftLeft:'x',ShiftRight:'x',KeyJ:'x',KeyL:'x',KeyV:'a',KeyF:'a',KeyN:'a',KeyQ:'y',KeyB:'b',KeyE:'e'};
+const KM={};
+const ACT=[['l','Izquierda'],['r','Derecha'],['u','Arriba (apuntar / dirección del dash)'],['d','Abajo (apuntar / dirección del dash)'],['j','Saltar'],['x','Dash'],['a','Atacar'],['y','Cambiar arma'],['b','Picado'],['e','Mantener para apuntar'],['p','Pausa']];
+const PADACT=[['j','Saltar'],['x','Dash'],['a','Atacar (gatillo)'],['y','Cambiar arma'],['b','Picado'],['e','Apuntar (gatillo)'],['p','Pausa']];
+const PADN=['A','B','X','Y','LB','RB','LT','RT','Select','Start','L3','R3','↑','↓','←','→'];
+const DEF={kb:{l:['KeyA','ArrowLeft'],r:['KeyD','ArrowRight'],u:['KeyW','ArrowUp'],d:['KeyS','ArrowDown'],j:['Space','KeyZ'],x:['KeyX','ShiftLeft'],a:['KeyV','KeyF'],y:['KeyQ',''],b:['KeyB',''],e:['KeyE',''],p:['KeyP','Escape']},gp:{j:0,x:2,y:3,b:1,a:7,e:6,p:9},mv:'left',dz:.3,tl:0,to:1};
+let CFG=JSON.parse(JSON.stringify(DEF));
+try{const sv=JSON.parse(localStorage.getItem('summit-settings')||'null');if(sv)for(const k in DEF)if(sv[k]!==undefined)CFG[k]=typeof DEF[k]==='object'?Object.assign({},DEF[k],sv[k]):sv[k]}catch(e){}
+function rebuildKM(){for(const k in KM)delete KM[k];for(const [a] of ACT)if(a!=='p')CFG.kb[a].forEach(c=>{if(c)KM[c]=a})}
+function applyTouch(){const t=document.getElementById('tc');t.classList.toggle('lh',!!CFG.tl);t.style.setProperty('--to',CFG.to)}
+function saveCFG(){try{localStorage.setItem('summit-settings',JSON.stringify(CFG))}catch(e){}rebuildKM();applyTouch()}
+const kn=c=>!c?'—':({ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Space:'Espacio',ShiftLeft:'Shift izq.',ShiftRight:'Shift der.',Escape:'Esc',ControlLeft:'Ctrl izq.',ControlRight:'Ctrl der.'}[c]||c.replace(/^(Key|Digit|Numpad)/,''));
+let setOpen=false,capKey=null,capPad=null,setTab=0,padArmed=false;
+const setEl=document.getElementById('set');
+function renderSet(){
+  const sel=(a,s)=>capKey&&capKey.a===a&&capKey.s===s;
+  let h='<h2>Ajustes · Controles</h2><div class="tabs">'+['Teclado','Mando','Táctil'].map((t,i)=>'<button data-tab="'+i+'" class="'+(i===setTab?'on':'')+'">'+t+'</button>').join('')+'</div>';
+  if(setTab===0)h+='<div class="note">Pulsa una casilla y luego la tecla nueva. Retroceso vacía la casilla, Esc cancela. Cada acción admite dos teclas.</div>'+ACT.map(([a,n])=>'<div class="row"><span>'+n+'</span><span class="sl">'+[0,1].map(i=>'<button data-k="'+a+'" data-s="'+i+'" class="'+(sel(a,i)?'on':'')+'">'+(sel(a,i)?'…':kn(CFG.kb[a][i]))+'</button>').join('')+'</span></div>').join('');
+  else if(setTab===1){const g=getPad();h+='<div class="note">'+(g?'Mando detectado: '+g.id:'Conecta un mando y pulsa un botón para que el navegador lo detecte.')+'</div><div class="row"><span>Mover con</span><span class="sl"><button data-mv="left" class="'+(CFG.mv==='left'?'on':'')+'">Stick izq.</button><button data-mv="right" class="'+(CFG.mv==='right'?'on':'')+'">Stick der.</button></span></div><div class="note">El otro stick apunta mientras mantienes el botón de apuntar.</div>'+PADACT.map(([a,n])=>'<div class="row"><span>'+n+'</span><button data-p="'+a+'" class="'+(capPad===a?'on':'')+'">'+(capPad===a?'Pulsa un botón…':(PADN[CFG.gp[a]]||'Botón '+CFG.gp[a]))+'</button></div>').join('')+'<div class="row"><span>Zona muerta de los sticks</span><input type="range" min="10" max="60" value="'+Math.round(CFG.dz*100)+'" data-dz></div>'}
+  else h+='<div class="row"><span>Modo zurdo (invertir los lados)</span><button data-tl class="'+(CFG.tl?'on':'')+'">'+(CFG.tl?'Sí':'No')+'</button></div><div class="row"><span>Opacidad de los botones</span><input type="range" min="25" max="100" value="'+Math.round(CFG.to*100)+'" data-to></div><div class="note">Los controles táctiles aparecen en pantallas táctiles.</div>';
+  h+='<div class="row" style="border:0;margin-top:8px"><button data-reset>Restablecer todo</button><button data-close class="on">Guardar y cerrar</button></div>';
+  document.getElementById('pn').innerHTML=h}
+function padLoop(){if(!setOpen)return;const g=getPad();if(capPad&&g){const pr=g.buttons.findIndex(b=>b.pressed);if(pr<0)padArmed=true;else if(padArmed){CFG.gp[capPad]=pr;capPad=null;padArmed=false;saveCFG();renderSet()}}requestAnimationFrame(padLoop)}
+function openSet(){if(setOpen)return;setOpen=true;for(const k in keys)keys[k]=0;if(ready&&!dead&&!paused)togglePause();setEl.hidden=false;renderSet();padLoop()}
+function closeSet(){setOpen=false;capKey=capPad=null;setEl.hidden=true;saveCFG()}
+setEl.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;t.blur();const d=t.dataset;
+  if(d.tab!==undefined){setTab=+d.tab;capKey=capPad=null}
+  else if(d.k){capKey={a:d.k,s:+d.s};capPad=null}
+  else if(d.p){capPad=d.p;padArmed=false;capKey=null}
+  else if(d.mv!==undefined){CFG.mv=d.mv;saveCFG()}
+  else if(d.tl!==undefined){CFG.tl=CFG.tl?0:1;saveCFG()}
+  else if(d.reset!==undefined){CFG=JSON.parse(JSON.stringify(DEF));capKey=capPad=null;saveCFG()}
+  else if(d.close!==undefined){closeSet();return}
+  renderSet()});
+setEl.addEventListener('input',e=>{const d=e.target.dataset;if(d.dz!==undefined){CFG.dz=e.target.value/100;saveCFG()}if(d.to!==undefined){CFG.to=e.target.value/100;saveCFG()}});
+document.getElementById('bS').addEventListener('click',e=>{e.currentTarget.blur();openSet()});
+document.getElementById('bG').addEventListener('pointerdown',e=>{e.preventDefault();openSet()});
 addEventListener('keydown',e=>{
+  if(capKey){e.preventDefault();const {a:ca,s:cs}=capKey;if(e.code!=='Escape'){const c=e.code==='Backspace'?'':e.code;if(c)for(const x in CFG.kb)CFG.kb[x]=CFG.kb[x].map(v=>v===c?'':v);CFG.kb[ca][cs]=c;saveCFG()}capKey=null;renderSet();return}
+  if(setOpen){if(e.code==='Escape')closeSet();return}
   const k=KM[e.code];if(k){keys[k]=1;e.preventDefault()}
   if(!ready){ready=true;return}
-  if(e.code==='KeyP'||e.code==='Escape'){e.preventDefault();togglePause();return}
+  if(CFG.kb.p.includes(e.code)){e.preventDefault();togglePause();return}
   if(dead&&dead<=70&&!e.repeat&&!/^(Shift|Control|Alt|Meta)/.test(e.code)){build();return}
   if(e.code==='KeyR')build()});
 addEventListener('keyup',e=>{const k=KM[e.code];if(k){keys[k]=0;e.preventDefault()}});
@@ -208,12 +265,12 @@ joy.addEventListener('pointerup',joyEnd);joy.addEventListener('pointercancel',jo
 cv.addEventListener('pointerdown',()=>{if(!ready)ready=true;else if(dead&&dead<=70)build()});
 // ---- estado ----
 let P,enemies=[],parts=[],ghosts=[],items=[],shots=[],texts=[],boss=null,arena=null,hold=false,nextBoss=100,nBoss=0,bText='',bTextT=0,zT=0,bgOld=0,bgFade=0;
-let ready=false,paused=false,pPrev=0,anyPrev=0,haz=[],dead=0,stop=0,shake=0,frames=0,stomps=0,hgt=0,best=0,lives=1,WP={sword:0,bow:0,wand:0,rang:0,bomb:0},cur='sword',proj=[],jPrev=0,xPrev=0,aPrev=0,yPrev=0,bPrev=0;
-const ORD=['sword','bow','wand','rang','bomb'],GD=[1,1,2,2,3],AM={sword:6,bow:10,wand:12,rang:6,bomb:4},WN={sword:'ESPADA',bow:'ARCO',wand:'VARITA',rang:'BUMERÁN',bomb:'BOMBAS'};
-try{best=+localStorage.getItem('cumbre-entintada-best')||0}catch(e){}
+let ready=false,paused=false,pPrev=0,anyPrev=0,haz=[],dead=0,stop=0,shake=0,frames=0,stomps=0,hgt=0,best=0,lives=1,swordGiven=false,WP={sword:0,bow:0,wand:0,rang:0,bomb:0},cur='sword',proj=[],jPrev=0,xPrev=0,aPrev=0,yPrev=0,bPrev=0;
+const WORD=['sword','bomb','rang','bow','wand'],unl=()=>WORD.slice(0,Math.min(5,nBoss+1)),ORD=['sword','bow','wand','rang','bomb'],GD=[1,1,2,2,3],AM={sword:6,bow:10,wand:12,rang:6,bomb:4},WN={sword:'ESPADA',bow:'ARCO',wand:'VARITA',rang:'BUMERÁN',bomb:'BOMBAS'};
+try{best=+localStorage.getItem('summit-best')||+localStorage.getItem('cumbre-entintada-best')||0}catch(e){}
 function build(){
   tiles.clear();plats=[];enemies=[];parts=[];ghosts=[];items=[];shots=[];texts=[];boss=null;arena=null;hold=false;nextBoss=100;nBoss=0;bTextT=0;zT=140;bgFade=0;
-  paused=false;haz=[];bonus.length=0;dead=0;stop=0;stomps=0;hgt=0;cy=0;voidY=250;vstart=0;lives=1;WP={sword:3,bow:6,wand:6,rang:3,bomb:2};cur='sword';proj=[];
+  paused=false;haz=[];bonus.length=0;dead=0;stop=0;stomps=0;hgt=0;cy=0;voidY=250;vstart=0;lives=1;WP={sword:0,bow:0,wand:0,rang:0,bomb:0};cur='sword';proj=[];swordGiven=false;
   P={x:17,y:161,w:6,h:7,vx:0,vy:0,dash:1,dt:0,face:1,coy:0,jb:0,jt:0,on:true,inv:0,sh:0,atk:0,acd:0,dj:0,dive:0};
   prev=addPlat(1,21,38,2);genRow=21;while(genRow*T>cy-260)genStep();
 }
@@ -227,7 +284,7 @@ function die(){
   if(dead)return;
   if(lives>0&&respawn()){lives--;shake=5;texts.push({x:P.x+3,y:P.y-8,s:'¡VIDA EXTRA!',l:70});return}
   dead=110;shake=6;burst(P.x+3,P.y+3,22,'#d83a2f',2.6,1.3);
-  try{if(hgt>best)localStorage.setItem('cumbre-entintada-best',hgt)}catch(e){}if(hgt>best)best=hgt}
+  try{if(hgt>best)localStorage.setItem('summit-best',hgt)}catch(e){}if(hgt>best)best=hgt}
 function hurt(){if(P.inv>0||dead)return;if(P.sh){P.sh=0;P.inv=70;shake=3;burst(P.x+3,P.y+3,10,'#6aa8ff',2);return}die()}
 function kill(e){e.alive=false;e.rt=240;stomps++;shake=4;burst(e.x+4,e.y+4,10,SC[e.bi],1.9,1.2);burst(e.x+4,e.y+4,5,'#fff6df',1.4)}
 function aimV(){let dx=0,dy=0;
@@ -236,12 +293,12 @@ function aimV(){let dx=0,dy=0;
   else if(I.aim){dx=I.ax;dy=I.ay;if(!dx&&!dy){dx=keys.r-keys.l;dy=keys.d-keys.u}}
   if(!dx&&!dy)dx=P.face;const m=Math.hypot(dx,dy);return{x:dx/m,y:dy/m}}
 function fire(){
-  const w=cur;if(!WP[w]||P.acd>0||dead)return;WP[w]--;const a=aimV(),x=P.x+3,y=P.y+3;
+  const w=cur;if(!WP[w]||P.acd>0||dead)return;if(w!=='sword')WP[w]--;const a=aimV(),x=P.x+3,y=P.y+3;
   if(Math.abs(a.x)>.3)P.face=a.x>0?1:-1;
   if(w==='sword'){P.atk=10;P.acd=20;return}
   if(w==='bow'){P.acd=16;proj.push({t:'arrow',x,y,vx:a.x*4.4,vy:a.y*4.4,l:0})}
   else if(w==='wand'){P.acd=12;proj.push({t:'orb',x,y,vx:a.x*2.4,vy:a.y*2.4,l:0})}
-  else if(w==='rang'){P.acd=26;proj.push({t:'rang',x,y,vx:a.x*3.4,vy:a.y*3.4,l:0})}
+  else if(w==='rang'){P.acd=26;proj.push({t:'rang',x,y,vx:a.x*4.4,vy:a.y*4.4,l:0})}
   else{P.acd=30;proj.push({t:'bomb',x,y:y-2,vx:a.x*2+P.vx*.3,vy:a.y*2-1.2,l:0})}
   burst(x+a.x*5,y+a.y*5,4,'#fff6df',1)}
 function cycle(){const i0=ORD.indexOf(cur);for(let i=1;i<=5;i++){const w=ORD[(i0+i)%5];if(WP[w]>0){cur=w;texts.push({x:P.x+3,y:P.y-8,s:WN[w],l:40});return}}}
@@ -252,7 +309,7 @@ function dmgBoss(n){boss.hp-=n;boss.cd=30;shake=5;burst(boss.cx,boss.cyy,14,'#ff
 function bossDie(){
   burst(boss.cx,boss.cyy,50,SC[arena.bi],3.2,1.6);shots=[];haz=[];boss=null;arena.done=1;hold=false;prev=arena.mid;genRow=arena.mid.row;
   voidY=Math.max(voidY,arena.y0+50);bText='¡K.O.!';bTextT=100;bgOld=bio();nBoss++;bgFade=90;zT=300;shake=8;
-  [['coin',-60],[ORD[ri(0,4)],-30],[ORD[ri(0,4)],0],['shield',30],['wing',60]].forEach(([t,dx])=>items.push({x:160+dx,y:arena.y0-12,t,ph:0}))}
+  [['coin',-60],[WORD[Math.min(4,nBoss)],-30],[!WP.sword?'sword':nBoss>1?WORD[ri(1,Math.min(4,nBoss))]:'coin',0],['shield',30],['wing',60]].forEach(([t,dx])=>items.push({x:160+dx,y:arena.y0-12,t,ph:0}))}
 const ovl=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 let I=keys;
 const getPad=()=>{try{return [...navigator.getGamepads()].find(x=>x&&x.connected)||null}catch(e){return null}};
@@ -261,8 +318,8 @@ addEventListener('blur',()=>{if(ready&&!dead){paused=true;for(const k in keys)ke
 function readInput(){
   let g=null;try{g=[...navigator.getGamepads()].find(x=>x&&x.connected)||null}catch(e){}
   const o={l:keys.l,r:keys.r,u:keys.u,d:keys.d,j:keys.j,x:keys.x,a:keys.a,y:keys.y,b:keys.b,aim:keys.e,ax:0,ay:0,pad:!!g};
-  if(g){const dz=v=>Math.abs(v)>.3?v:0,B=i=>g.buttons[i]&&g.buttons[i].value>.4?1:0,rx=dz(g.axes[0]||0),ry=dz(g.axes[1]||0);
-    o.l|=rx<0||B(14);o.r|=rx>0||B(15);o.u|=ry<0||B(12);o.d|=ry>0||B(13);o.j|=B(0);o.x|=B(2);o.y|=B(3);o.b|=B(1);o.a|=B(7);o.aim|=B(6);o.ax=dz(g.axes[2]||0);o.ay=dz(g.axes[3]||0)}
+  if(g){const dz=v=>Math.abs(v)>CFG.dz?v:0,B=i=>g.buttons[i]&&g.buttons[i].value>.4?1:0,m=CFG.mv==='left'?0:2,q=2-m,rx=dz(g.axes[m]||0),ry=dz(g.axes[m+1]||0),G=CFG.gp;
+    o.l|=rx<0||B(14);o.r|=rx>0||B(15);o.u|=ry<0||B(12);o.d|=ry>0||B(13);o.j|=B(G.j);o.x|=B(G.x);o.y|=B(G.y);o.b|=B(G.b);o.a|=B(G.a);o.aim|=B(G.e);o.ax=dz(g.axes[q]||0);o.ay=dz(g.axes[q+1]||0)}
   if(tAim&&tAim.drag){o.aim=1;o.ax=tAim.ax;o.ay=tAim.ay}
   if(tFire){o.a=1;o.auto=!tFire.drag;if(tFire.drag){o.aim=1;o.ax=tFire.ax;o.ay=tFire.ay}tFire=null}
   return o}
@@ -273,7 +330,8 @@ function bossAtk(){
   else for(let i=0;i<5+boss.n;i++)shots.push({x:ri(14,306),y:cy+4-i*10,vx:0,vy:1.1+.1*boss.n+(arena.bi===2?.5:0),r:3});
   boss.k++}
 function update(){
-  const gp=getPad(),an=!!(gp&&gp.buttons.some(b=>b.pressed)),st=!!(gp&&gp.buttons[9]&&gp.buttons[9].pressed),anE=an&&!anyPrev,stE=st&&!pPrev;anyPrev=an;pPrev=st;
+  if(setOpen)return;
+  const gp=getPad(),an=!!(gp&&gp.buttons.some(b=>b.pressed)),st=!!(gp&&gp.buttons[CFG.gp.p]&&gp.buttons[CFG.gp.p].pressed),anE=an&&!anyPrev,stE=st&&!pPrev;anyPrev=an;pPrev=st;
   if(!ready){if(anE)ready=true;return}
   if(stE)togglePause();
   if(paused)return;
@@ -289,7 +347,7 @@ function update(){
   const on=hit(P.x,P.y+1,P.w,P.h);P.on=on;
   const sf=on?surf():null,ice=sf&&sf.type==='i',mud=sf&&sf.type==='m';
   if(sf&&sf.type==='c'&&!sf.brk)sf.brk=9;
-  const wall=on?0:(hit(P.x+1,P.y,P.w,P.h)?1:hit(P.x-1,P.y,P.w,P.h)?-1:0);
+  const wall=on?0:(hitT(P.x+1,P.y,P.w,P.h)?1:hitT(P.x-1,P.y,P.w,P.h)?-1:0);   // solo bordes de plataformas: las paredes laterales no se escalan
   if(on&&!P.dt){P.coy=6;P.dash=1}else P.coy--;
   P.jb=jp?6:P.jb-1;
   if(yp)cycle();if(ap||(I.a&&cur==='wand'))fire();if(bp&&!P.on&&!P.dt&&!P.dive&&!wall){P.dive=1;P.vy=5.5;P.vx*=.3}
@@ -314,7 +372,7 @@ function update(){
   if(moveY(P,P.vy)){P.vy=0;if(vyb>0){if(P.dive){P.dive=0;slam()}const s=surf();if(s&&s.type==='b'){P.vy=-6.8;P.dash=1;P.jt=0;shake=2;burst(P.x+3,P.y+7,8,'#ffd23f',1.4)}}}
   if(ix)P.face=ix;
   hgt=Math.max(hgt,Math.round((161-P.y)/8));
-  const fight=arena&&arena.act&&!arena.done;
+  const fight=arena&&arena.act&&!arena.done;if(fight&&P.y<cy+2){P.y=cy+2;if(P.vy<0)P.vy=0}
   if(arena&&!arena.act&&P.y+P.h<arena.y0-2){
     arena.act=1;addPlat(arena.hx,arena.L,8,2,arena.ft);
     const n=nBoss,y0=arena.y0,bi=arena.bi,ip=[[160,y0-98],[160,y0-14],[160,y0-14],[-60,-999],[270,y0-100],[160,y0-100]][bi];
@@ -336,7 +394,7 @@ function update(){
     for(const [a,c] of p.sp)if(P.x+P.w>p.x*T+a*T+1&&P.x<p.x*T+(a+c)*T-1&&P.y+P.h>p.row*T-4&&P.y<p.row*T){hurt();P.vy=-3;P.vx=-P.face*1.5;break}}
   // espada
   if(P.atk>0){P.atk--;
-    const sl={x:P.face>0?P.x+P.w-1:P.x-17,y:P.y-5,w:18,h:16};
+    const sl={x:P.face>0?P.x+P.w-1:P.x-25,y:P.y-8,w:26,h:22};
     for(const e of enemies)if(e.alive&&ovl(sl,e)){kill(e);stop=3;P.dash=1}
     shots=shots.filter(s=>!ovl(sl,{x:s.x-s.r,y:s.y-s.r,w:s.r*2,h:s.r*2}));
     if(boss&&boss.cd<=0&&!boss.imm&&ovl(sl,boss.hb)){dmgBoss(2);stop=4}}
@@ -375,20 +433,20 @@ function update(){
       if(boss){const d=Math.hypot(boss.cx-q.x,boss.cyy-q.y);if(d<bd){bd=d;bt=[boss.cx,boss.cyy]}}
       if(bt&&bd<120){const c=Math.atan2(q.vy,q.vx);let da=Math.atan2(bt[1]-q.y,bt[0]-q.x)-c;da=Math.atan2(Math.sin(da),Math.cos(da));const n=c+cl(da,-.1,.1);q.vx=Math.cos(n)*2.4;q.vy=Math.sin(n)*2.4}
       q.x+=q.vx;q.y+=q.vy}
-    else if(q.t==='rang'){if(q.l>22){const a=Math.atan2(py-q.y,px-q.x);q.vx+=Math.cos(a)*.3;q.vy+=Math.sin(a)*.3;const m=Math.hypot(q.vx,q.vy);if(m>3.8){q.vx*=3.8/m;q.vy*=3.8/m}}else{q.vx*=.96;q.vy*=.96}
-      q.x+=q.vx;q.y+=q.vy;if(q.l>30&&Math.hypot(px-q.x,py-q.y)<7)return false}
+    else if(q.t==='rang'){if(q.l>40){const a=Math.atan2(py-q.y,px-q.x);q.vx+=Math.cos(a)*.35;q.vy+=Math.sin(a)*.35;const m=Math.hypot(q.vx,q.vy);if(m>4.6){q.vx*=4.6/m;q.vy*=4.6/m}}else{q.vx*=.975;q.vy*=.975}
+      q.x+=q.vx;q.y+=q.vy;if(q.l>50&&Math.hypot(px-q.x,py-q.y)<7)return false}
     else{q.vy+=.14;q.x+=q.vx;q.y+=q.vy}
     if(q.t!=='rang'&&solid(q.x,q.y)){if(q.t==='bomb')explode(q);else burst(q.x,q.y,5,'#fff6df',1);return false}
     const r={x:q.x-2,y:q.y-2,w:4,h:4};
     for(const e of enemies)if(e.alive&&ovl(r,e)){kill(e);if(q.t==='bomb'){explode(q);return false}if(q.t!=='rang')return false}
     if(boss&&ovl(r,boss.hb)){if(q.t==='bomb'){explode(q);return false}if(boss.cd<=0&&!boss.imm)dmgBoss(q.t==='arrow'?2:1);if(q.t!=='rang')return false}
     if(q.t==='orb'||q.t==='rang')shots=shots.filter(s=>Math.abs(s.x-q.x)>6||Math.abs(s.y-q.y)>6);
-    return q.l<(q.t==='arrow'?160:q.t==='orb'?150:q.t==='rang'?260:200)&&q.y<cy+CH+40&&q.x>-20&&q.x<CW+20});
+    return q.l<(q.t==='arrow'?160:q.t==='orb'?150:q.t==='rang'?340:200)&&q.y<cy+CH+40&&q.x>-20&&q.x<CW+20});
   // objetos
   items=items.filter(it=>{
     if(Math.abs(P.x+3-it.x)<7&&Math.abs(P.y+3.5-it.y)<8){
-      const tt=({coin:'+1 VIDA',shield:'ESCUDO',wing:'+5 SALTOS'})[it.t]||('+'+AM[it.t]+' '+WN[it.t]);
-      if(it.t==='coin')lives=Math.min(9,lives+1);else if(it.t==='wing')P.dj=Math.min(15,P.dj+5);else if(it.t==='shield')P.sh=1;else{WP[it.t]=Math.min(30,WP[it.t]+AM[it.t]);if(!WP[cur])cur=it.t}
+      const tt=({coin:'+1 VIDA',shield:'ESCUDO',wing:'+5 SALTOS',sword:'¡ESPADA!'})[it.t]||('+'+AM[it.t]+' '+WN[it.t]);
+      if(it.t==='coin')lives=Math.min(9,lives+1);else if(it.t==='wing')P.dj=Math.min(15,P.dj+5);else if(it.t==='shield')P.sh=1;else{const had=WP[it.t];WP[it.t]=it.t==='sword'?1:Math.min(30,WP[it.t]+AM[it.t]);if(!WP[cur]||!had)cur=it.t}
       texts.push({x:it.x,y:it.y,s:tt,l:70});burst(it.x,it.y,14,'#ffd23f',2.2,1.2);return false}
     return it.y<voidY+240});
   if(frames%60===0){
@@ -559,8 +617,8 @@ function cup(){
   ctx.fillStyle='#fff';ctx.fillRect(1,-10.9,.4,.8);
   ctx.restore();
   if(P.sh){ctx.strokeStyle='rgba(106,168,255,.9)';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(P.x+3,P.y+2,9,0,TAU);ctx.stroke()}
-  if(P.atk>0){const f=P.face,t=1-P.atk/10;ctx.save();ctx.translate(P.x+3+f*3,P.y+3);ctx.scale(f,1);ctx.lineWidth=1.2;ctx.strokeStyle=OL;ctx.fillStyle='#fffdf2';
-    ctx.beginPath();ctx.arc(0,0,13,-1.1+t*.6,1.1-t*.3);ctx.arc(0,0,8,1.1-t*.3,-1.1+t*.6,true);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
+  if(P.atk>0){const f=P.face,t=1-P.atk/10;ctx.save();ctx.translate(P.x+3+f*4,P.y+3);ctx.scale(f,1);ctx.lineWidth=1.2;ctx.strokeStyle=OL;ctx.fillStyle='#fffdf2';
+    ctx.beginPath();ctx.arc(0,0,21,-1.1+t*.6,1.1-t*.3);ctx.arc(0,0,13,1.1-t*.3,-1.1+t*.6,true);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
 }
 function drawProj(q){ctx.save();ctx.translate(q.x,q.y);ctx.strokeStyle=OL;ctx.lineWidth=1;ctx.lineJoin='round';
   if(q.t==='arrow'){ctx.rotate(Math.atan2(q.vy,q.vx));ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-5,0);ctx.lineTo(3,0);ctx.stroke();ctx.strokeStyle='#c98a4b';ctx.lineWidth=.9;ctx.stroke();ctx.fillStyle='#d8d8d8';ctx.strokeStyle=OL;ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(3,-1.5);ctx.lineTo(6,0);ctx.lineTo(3,1.5);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#d83a2f';ctx.beginPath();ctx.moveTo(-5,0);ctx.lineTo(-7,-1.8);ctx.lineTo(-4,0);ctx.lineTo(-7,1.8);ctx.closePath();ctx.fill()}
@@ -608,16 +666,16 @@ function draw(){
   tx('ALTURA '+hgt+'   RÉCORD '+Math.max(best,hgt),8,10,7);tx(BIO[bio()].nm,CW-8,10,7,'#ffd23f','right');
   tx('VIDAS ×'+lives+(I.pad?'   [MANDO]':'')+(P.dj?'   SALTOS ×'+P.dj:'')+(P.sh?'   ESCUDO':'')+'   ENEMIGOS '+stomps,8,20,6,'#ffd23f');
   if(boss){ctx.fillStyle='#fff6df';ctx.strokeStyle=OL;ctx.lineWidth=1.2;ctx.fillRect(100,28,120,6);ctx.fillStyle='#d83a2f';ctx.fillRect(100,28,120*Math.max(0,boss.hp)/boss.mhp,6);ctx.strokeRect(100,28,120,6);tx(BN[arena.bi],160,22,6,'#fff6df','center')}
-  {const own=ORD.filter(w=>WP[w]>0).map(w=>(w===cur?'▶':'')+WN[w]+'×'+WP[w]).join('   ');if(own)tx(own,8,CH-7,6,'#fff6df')}
+  {const own=ORD.filter(w=>WP[w]>0).map(w=>(w===cur?'▶':'')+WN[w]+(w==='sword'?'':'×'+WP[w])).join('   ');if(own)tx(own,8,CH-7,6,'#fff6df')}
   if(bTextT>0)tx(bText,160,70,22,'#ffd23f','center');
   else if(zT>0&&zT<260)tx('— '+BIO[bio()].nm+' —',160,60,16,'#fff6df','center');
   if(dead){ctx.fillStyle='rgba(60,30,5,.45)';ctx.fillRect(0,0,CW,CH);tx('¡K.O.!',160,70,34,'#fff6df','center');
     tx('Altura '+hgt+' · Récord '+Math.max(best,hgt),160,98,8,'#fff6df','center');if(dead<=70)tx('Pulsa cualquier tecla, botón o toca para reintentar',160,112,7,'#ffd23f','center')}
-  if(paused){ctx.fillStyle='rgba(30,15,3,.55)';ctx.fillRect(0,0,CW,CH);tx('PAUSA',160,70,28,'#fff6df','center');tx('P / Esc / Start para continuar · R reinicia',160,98,7,'#ffd23f','center')}
-  if(!ready){ctx.fillStyle='rgba(30,15,3,.6)';ctx.fillRect(0,0,CW,CH);tx('CUMBRE ENTINTADA',160,62,20,'#ffd23f','center');tx('Pulsa cualquier tecla, botón del mando o toca la pantalla',160,92,7,'#fff6df','center')}
+  if(paused){ctx.fillStyle='rgba(30,15,3,.55)';ctx.fillRect(0,0,CW,CH);tx('PAUSA',160,70,28,'#fff6df','center');tx('Continúa con tu tecla de pausa · R reinicia · ⚙ = ajustes de controles',160,98,6,'#ffd23f','center')}
+  if(!ready){ctx.fillStyle='rgba(30,15,3,.6)';ctx.fillRect(0,0,CW,CH);tx('SUMMIT',160,60,34,'#ffd23f','center');tx('Pulsa cualquier tecla, botón del mando o toca la pantalla',160,92,7,'#fff6df','center')}
 }
 // ---- bucle a 60 fps fijos ----
-build();
+rebuildKM();applyTouch();build();
 let last=performance.now(),acc=0;
 function loop(t){acc+=Math.min(100,t-last);last=t;while(acc>=1000/60){update();acc-=1000/60}draw();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
